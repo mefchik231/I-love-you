@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моей прекрасной девушке ❤️</title>
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background:linear-gradient(135deg,#ffdae8,#f9b8d0,#fce4ec);
+    color:#8b2852;
+    overflow-x:hidden;
+}
+
+header {
+    min-height:90vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:25px;
+}
+
+header h1 {
+    font-size:clamp(35px,7vw,65px);
+    text-shadow:0 4px 15px white;
+    margin:20px 0;
+}
+
+header p {
+    font-size:20px;
+    max-width:600px;
+    line-height:1.7;
+}
+
+.big-heart {
+    font-size:90px;
+    animation:beat 1.5s infinite;
+}
+
+@keyframes beat {
+    50% {transform:scale(1.2);}
+}
+
+button {
+    background:linear-gradient(45deg,#ff4380,#ff8bb2);
+    border:none;
+    color:white;
+    padding:15px 25px;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    margin:12px;
+    box-shadow:0 5px 20px #b83d6b50;
+    transition:.3s;
+}
+
+button:hover {
+    transform:translateY(-4px) scale(1.05);
+}
+
+section {
+    padding:65px 20px;
+    text-align:center;
+}
+
+h2 {
+    font-size:32px;
+    margin-bottom:30px;
+}
+
+.card {
+    background:#ffffffc9;
+    border-radius:25px;
+    padding:30px 22px;
+    margin:15px auto;
+    max-width:650px;
+    box-shadow:0 8px 30px #a9436940;
+    transition:.4s;
+}
+
+.card:hover {
+    transform:translateY(-6px);
+}
+
+#compliment {
+    font-size:23px;
+    min-height:90px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    line-height:1.6;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.small-card {
+    background:#fff9fc;
+    padding:25px 15px;
+    border-radius:22px;
+    font-size:18px;
+    box-shadow:0 5px 20px #a9436920;
+    transition:.3s;
+}
+
+.small-card:hover {
+    transform:scale(1.04);
+}
+
+.small-card span {
+    display:block;
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.secret {
+    display:none;
+    font-size:21px;
+    line-height:1.8;
+    margin-top:20px;
+}
+
+footer {
+    padding:40px 20px;
+    text-align:center;
+    background:#e98bb0;
+    color:white;
+    font-size:18px;
+}
+
+.floating {
+    position:fixed;
+    top:-30px;
+    pointer-events:none;
+    animation:fall linear forwards;
+    z-index:10;
+}
+
+@keyframes fall {
+    to {
+        transform:translateY(110vh) rotate(400deg);
+        opacity:0;
+    }
+}
+
+#score {
+    font-size:28px;
+    margin:20px;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="big-heart">💗</div>
+    <h1>Ты — моё чудо</h1>
+    <p>
+        Я создал эту маленькую вселенную,
+        чтобы напоминать тебе каждый день,
+        какая ты прекрасная, удивительная
+        и неповторимая девушка.
+    </p>
+    <button onclick="document.getElementById('first').scrollIntoView()">
+        Начать путешествие ❤️
+    </button>
+</header>
+
+<section id="first">
+    <h2>🌹 Комплимент специально для тебя</h2>
+    <div class="card">
+        <div id="compliment">
+            Ты прекрасна, даже когда сама этого не замечаешь 💕
+        </div>
+        <button onclick="nextCompliment()">Ещё комплимент 💗</button>
+    </div>
+</section>
+
+<section>
+    <h2>✨ Почему ты особенная?</h2>
+    <div class="grid">
+        <div class="small-card">
+            <span>🌸</span>
+            Твоя невероятная красота
+        </div>
+        <div class="small-card">
+            <span>💎</span>
+            Твоя уникальность
+        </div>
+        <div class="small-card">
+            <span>🦋</span>
+            Твоя нежность
+        </div>
+        <div class="small-card">
+            <span>☀️</span>
+            Твоя прекрасная улыбка
+        </div>
+        <div class="small-card">
+            <span>🌙</span>
+            Твоя загадочность
+        </div>
+        <div class="small-card">
+            <span>❤️</span>
+            Твоё доброе сердце
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>💌 Маленькое послание</h2>
+    <div class="card">
+        <p style="font-size:20px;line-height:1.8">
+            Иногда даже тысячи слов не могут описать,
+            насколько прекрасным может быть человек.
+            Ты именно такой человек.
+        </p>
+        <button onclick="openSecret()">Открыть секрет 💌</button>
+        <div class="secret" id="secret">
+            ❤️ Если бы мне предложили тысячу раз
+            выбрать самое красивое чудо этого мира,
+            я бы тысячу раз выбрал тебя.
+            <br><br>
+            Никогда не забывай, какая ты замечательная!
+            💗
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>🌷 Тебе нужно знать...</h2>
+    <div class="grid">
+        <div class="small-card">Ты заслуживаешь счастья ❤️</div>
+        <div class="small-card">Ты достойна самой красивой любви 💕</div>
+        <div class="small-card">Твоя улыбка бесценна 🌸</div>
+        <div class="small-card">Ты никогда не должна сомневаться в себе ✨</div>
+        <div class="small-card">Ты намного прекраснее, чем думаешь 🦋</div>
+        <div class="small-card">Мир становится лучше благодаря тебе ☀️</div>
+    </div>
+</section>
+
+<section>
+    <h2>💖 Проверка твоей красоты</h2>
+    <div class="card">
+        <p style="font-size:20px">
+            Как думаешь, насколько ты прекрасна?
+        </p>
+        <button onclick="beauty()">Узнать результат 💗</button>
+        <div id="score"></div>
+    </div>
+</section>
+
+<section>
+    <h2>🌙 Последние слова</h2>
+    <div class="card">
+        <p style="font-size:22px;line-height:1.8">
+            Ты не обязана быть идеальной.
+            Ты уже прекрасна такой, какая ты есть.
+            <br><br>
+            Улыбайся чаще, мечтай смелее
+            и никогда не переставай быть собой.
+            ❤️
+        </p>
+    </div>
+</section>
+
+<footer>
+    Создано с огромной любовью ❤️
+    <br><br>
+    Для самой прекрасной девушки на свете 🌹
+</footer>
+
+<script>
+
+const compliments = [
+"Ты прекрасна, как первый луч солнца 🌅",
+"Твоя улыбка способна остановить время ❤️",
+"Ты красивее всех цветов в мире 🌹",
+"Твои глаза — целая галактика ✨",
+"Ты словно мечта, которая стала реальностью 💗",
+"В тебе прекрасно абсолютно всё 🌸",
+"Ты настоящее произведение искусства 🎨",
+"Твоя красота не нуждается в украшениях 💎",
+"Ты делаешь обычные моменты волшебными 🦋",
+"Ты словно любимая песня, которую хочется слушать бесконечно 🎶",
+"Твоя улыбка — моё любимое зрелище ☀️",
+"Ты очаровательна даже без стараний 💕",
+"Ты заслуживаешь целую вселенную счастья 🌌",
+"Твоя нежность дороже тысячи подарков 🎁",
+"Ты как весна после долгой зимы 🌷",
+"Даже звёзды меркнут рядом с тобой ⭐",
+"Ты умеешь делать этот мир добрее ❤️",
+"Ты невероятно милая 🧸",
+"Твой смех — самая красивая музыка 🎵",
+"Ты словно волшебство в человеческом обличье 🪄",
+"Ты особенная во всём 💖",
+"С тобой даже тишина становится прекрасной 🌙",
+"Ты — маленькое чудо большого мира 🌍",
+"Тебе очень идёт счастье 😊",
+"Ты заслуживаешь самых красивых слов 🌹",
+"Твоя душа прекрасна, как и твоя улыбка 💗",
+"Ты способна вдохновлять одним присутствием ✨",
+"Ты словно нежный рассвет 🌅",
+"В мире нет второй такой, как ты 💎",
+"Ты невероятная, и это факт! ❤️"
+];
+
+function nextCompliment() {
+    let i = Math.floor(Math.random()*compliments.length);
+    document.getElementById("compliment").innerText = compliments[i];
+}
+
+function openSecret() {
+    let s = document.getElementById("secret");
+    s.style.display = s.style.display === "block" ? "none" : "block";
+}
+
+function beauty() {
+    document.getElementById("score").innerHTML =
+    "∞ / 10 ❤️<br><br>Ошибка! Такой красоты невозможно измерить цифрами! 💗";
+}
+
+function createFlower() {
+    let el = document.createElement("div");
+    el.className = "floating";
+    el.innerHTML = ["❤️","💕","🌸","🌹","💗","✨"][
+        Math.floor(Math.random()*6)
+    ];
+    el.style.left = Math.random()*100+"vw";
+    el.style.animationDuration = (5+Math.random()*5)+"s";
+    el.style.fontSize = (18+Math.random()*20)+"px";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),10000);
+}
+
+setInterval(createFlower,500);
+
+</script>
+
+</body>
+</html>
